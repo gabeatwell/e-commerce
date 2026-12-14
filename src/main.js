@@ -484,27 +484,42 @@ function hideLoading() {
 }
 
 function openModal() {
-    cartModal.classList.add("active");
-    cartModal.setAttribute("aria-hidden", "false");
-    updateCartModal();
+    const update = () => {
+        document.body.classList.add("modal-open");
+        cartModal.classList.remove("modal-hidden");
+        cartModal.classList.add("active");
+        cartModal.setAttribute("aria-hidden", "false");
+        updateCartModal();
 
-    const closeButton = cartModal.querySelector(".close");
-    if (closeButton) {
-        closeButton.focus();
+        const closeButton = cartModal.querySelector(".close");
+        if (closeButton) closeButton.focus();
+
+        setupFocusTrap();
+    };
+
+    if (document.startViewTransition) {
+        document.startViewTransition(update);
+    } else {
+        update();
     }
-
-    setupFocusTrap();
 }
 
 function closeModal() {
-    cartModal.classList.remove("active");
-    cartModal.setAttribute("aria-hidden", "true");
+    const update = () => {
+        document.body.classList.remove("modal-open");
+        cartModal.classList.remove("active");
+        cartModal.classList.add("modal-hidden");
+        cartModal.setAttribute("aria-hidden", "true");
+        resetOpenGraphMeta();
+        removeFocusTrap();
+        cartIcon.focus();
+    };
 
-    resetOpenGraphMeta();
-
-    removeFocusTrap();
-
-    cartIcon.focus();
+    if (document.startViewTransition) {
+        document.startViewTransition(update);
+    } else {
+        update();
+    }
 }
 
 let focusableElements = [];

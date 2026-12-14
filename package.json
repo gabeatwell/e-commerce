@@ -1,17 +1,17 @@
 {
-  "name": "e-commerce",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite --host",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "vite": "^6.0.5"
-  },
-  "dependencies": {
-    "@vercel/og": "^1.0.3"
-  }
+    "name": "e-commerce",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite --host --open",
+        "build": "vite build",
+        "preview": "vite preview"
+    },
+    "devDependencies": {
+        "vite": "^6.0.5"
+    },
+    "dependencies": {
+        "@vercel/og": "^1.0.3"
+    }
 }
